@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Xorazm Logistics</title>
+</head>
+<body>
+  <h1>Xorazm Logistics</h1>
+  <p>Сервер ва база уланиши текширилмоқда...</p>
+  <pre id="status"></pre>
+  <script>
+    fetch("/api/health")
+      .then(r => r.json())
+      .then(d => { document.getElementById("status").textContent = JSON.stringify(d, null, 2); })
+      .catch(e => { document.getElementById("status").textContent = e.message; });
+  </script>
+</body>
+</html>
